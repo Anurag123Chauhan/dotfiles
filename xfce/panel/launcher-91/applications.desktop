@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Applications
+Icon=weather-clear-night-symbolic
+Exec=/usr/bin/gapplication launch org.xfce.WhiskerLauncher
+Terminal=false
+StartupNotify=false

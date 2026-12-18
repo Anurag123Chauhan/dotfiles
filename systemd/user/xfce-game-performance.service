@@ -1,0 +1,9 @@
+[Unit]
+Description=Temporary CPU gaming performance mode
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+Type=exec
+ExecStart=/usr/bin/gamemoded --request
+KillSignal=SIGINT

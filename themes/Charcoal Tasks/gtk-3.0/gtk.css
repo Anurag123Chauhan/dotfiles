@@ -1,0 +1,17 @@
+@import url("resource:///org/gtk/libgtk/theme/Adwaita/gtk-contained-dark.css");
+window, toolbar, statusbar { background: #191b20; color: #dce0e4; }
+toolbar { padding: 6px 8px; }
+entry { background: #262a30; border: 1px solid #434951; border-radius: 8px; }
+entry:focus { border-color: #93a1ad; box-shadow: none; }
+treeview.view {
+    background: #1d2025;
+    color: #d4d8dd;
+    -GtkTreeView-vertical-separator: 6;
+}
+treeview.view:selected { background: #39414a; color: #f2f3f4; }
+treeview header button {
+    background: #25292e;
+    color: #b9c1c9;
+    border: 0;
+    padding: 6px 8px;
+}

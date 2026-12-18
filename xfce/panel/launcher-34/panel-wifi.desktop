@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Wi-Fi
+Comment=Open the Wi-Fi panel popup
+Exec=/usr/bin/gapplication action org.xfce.PanelPopups wifi
+Icon=/home/anurag/.local/share/xfce-panel-popups/icons/wifi.svg
+Terminal=false
+StartupNotify=false

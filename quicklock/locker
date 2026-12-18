@@ -1,0 +1,25 @@
+#!/bin/sh
+
+config_dir=$(dirname "$0")
+QUICKLOCK_WALLPAPER=$(xfconf-query -c xfce4-desktop \
+    -p /backdrop/screen0/monitoreDP/workspace0/last-image 2>/dev/null) ||
+    QUICKLOCK_WALLPAPER=/usr/share/xfce4/backdrops/linuxmint.jpg
+export QUICKLOCK_WALLPAPER
+
+export XSECURELOCK_SAVER="$config_dir/saver_clock"
+export XSECURELOCK_AUTH="$config_dir/auth_quicklock"
+export XSECURELOCK_BACKGROUND_COLOR='#101216'
+export XSECURELOCK_AUTH_BACKGROUND_COLOR='#101216'
+export XSECURELOCK_AUTH_FOREGROUND_COLOR='#f3f3f3'
+export XSECURELOCK_AUTH_WARNING_COLOR='#ff9a90'
+export XSECURELOCK_FONT='Sans:size=15'
+export XSECURELOCK_SHOW_USERNAME=0
+export XSECURELOCK_SHOW_HOSTNAME=0
+export XSECURELOCK_SHOW_KEYBOARD_LAYOUT=0
+export XSECURELOCK_SHOW_DATETIME=0
+export XSECURELOCK_AUTH_CURSOR_BLINK=0
+export XSECURELOCK_BURNIN_MITIGATION=0
+export XSECURELOCK_PASSWORD_PROMPT=asterisks
+export XSECURELOCK_PAM_SERVICE=common-auth
+
+exec /usr/bin/xsecurelock "$@"

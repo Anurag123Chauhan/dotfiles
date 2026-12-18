@@ -1,0 +1,12 @@
+[Unit]
+Description=Keep ALC256 internal mic on live pin (Internal Mic 1) with sane boost
+After=wireplumber.service
+Wants=wireplumber.service
+
+[Service]
+ExecStart=%h/.local/bin/fix-internal-mic.sh
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=default.target

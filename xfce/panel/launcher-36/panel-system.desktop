@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name= 3%    44°    47%    33%    23%   ↓5.9K   ↑0.7K
+Exec=/usr/bin/gapplication action org.xfce.PanelPopups system
+Icon=utilities-system-monitor-symbolic
+Terminal=false
+StartupNotify=false

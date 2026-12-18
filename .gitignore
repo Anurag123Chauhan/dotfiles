@@ -1,0 +1,10 @@
+**/__pycache__/
+*.pyc
+*.bak*
+*backup-*
+projects/xfce-panel-popups-cpp/sdk/
+projects/xfce-panel-popups-cpp/bin/
+projects/spotlight/spotlight
+quicklock/auth_quicklock
+quicklock/saver_clock
+*.so

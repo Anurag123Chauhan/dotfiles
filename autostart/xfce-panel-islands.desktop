@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Xfce panel islands
+Comment=Refresh the system metrics and align the panel islands
+Exec=/home/anurag/.local/share/xfce-panel-popups-cpp/bin/xfce-panel-islands
+OnlyShowIn=XFCE;
+Terminal=false
+StartupNotify=false
+Hidden=true

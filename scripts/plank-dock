@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+
+prefix="$HOME/.local/opt/plank/usr"
+export LD_LIBRARY_PATH="$prefix/lib/x86_64-linux-gnu${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+export GSETTINGS_SCHEMA_DIR="$prefix/share/glib-2.0/schemas"
+export XDG_DATA_DIRS="$prefix/share:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
+
+# Apply the icon filter to Plank only; apps launched from the dock keep their colors.
+filter="$HOME/.local/share/plank/monochrome-icons.so"
+if [ -r "$filter" ] && [ "$(gsettings get net.launchpad.plank.dock.settings:/net/launchpad/plank/docks/dock1/ theme)" = "'Mocha Minimal'" ]; then
+    exec /lib64/ld-linux-x86-64.so.2 --library-path "$prefix/lib/x86_64-linux-gnu/minimal-renderer:$LD_LIBRARY_PATH" --preload "$filter" "$prefix/bin/plank" "$@"
+fi
+exec "$prefix/bin/plank" "$@"

@@ -1,0 +1,142 @@
+#!/bin/sh
+# Hollow Knight: Silksong - launches with BepInEx on the secondary monitor,
+# true 720p fullscreen (no downscaled viewport), with Steam running hidden
+# (needed to find your save profiles).
+GAMEDIR="$HOME/.steam/steam/steamapps/common/Hollow Knight Silksong"
+cd "$GAMEDIR" || { echo "Silksong folder not found: $GAMEDIR" >&2; exit 1; }
+
+# The game uses this to skip the "relaunch through Steam" handshake.
+[ -f steam_appid.txt ] || echo 1030300 > steam_appid.txt
+
+# If the game is already running, just focus it (never touch the display mode
+# of a live session). Otherwise clear a stale single-instance lock.
+if [ -f unity.lock ]; then
+    lp=$(tr -dc 0-9 < unity.lock)
+    if [ -n "$lp" ] && kill -0 "$lp" 2>/dev/null; then
+        w=$(wmctrl -l | awk '/Hollow Knight Silksong$/ {print $1; exit}')
+        [ -n "$w" ] && wmctrl -i -a "$w"
+        exit 0
+    fi
+    rm -f unity.lock
+fi
+
+# Performance tweaks
+export mesa_glthread=true   # Mesa: submit GL work off the main thread
+export vblank_mode=0        # no forced vsync (game's vsync is off)
+
+# The game names its save folder after your Steam account ID, so Steam must be
+# running and logged on or the profiles won't appear. Start it hidden.
+steam_ready() {
+    log="$HOME/.steam/steam/logs/connection_log.txt"
+    [ -f "$log" ] || return 1
+    on=$(grep -n '\[Logged On' "$log" 2>/dev/null | tail -1 | cut -d: -f1)
+    off=$(grep -n '\[Logged Off' "$log" 2>/dev/null | tail -1 | cut -d: -f1)
+    [ -n "$on" ] && { [ -z "$off" ] || [ "$on" -gt "$off" ]; }
+}
+ensure_steam() {
+    if pgrep -x steam >/dev/null 2>&1 && steam_ready; then return 0; fi
+    pgrep -x steam >/dev/null 2>&1 || setsid steam -silent >/dev/null 2>&1 &
+    i=0
+    while [ "$i" -lt 120 ]; do
+        if pgrep -x steam >/dev/null 2>&1 && steam_ready; then return 0; fi
+        sleep 1
+        i=$((i+1))
+    done
+    return 1
+}
+ensure_steam
+
+# ---------------------------------------------------------------------------
+# Use a real 1280x720 display mode instead of Unity's "downscaled viewport".
+# In downscaled mode the game renders 720p into a bigger window and Unity on
+# Linux feeds the mod UI (IMGUI) wrong mouse coordinates, so clicks miss.
+# ---------------------------------------------------------------------------
+mon=""
+mon=$(xrandr --listmonitors | awk 'NR>1 && $2 ~ /^\+[^*]/ {print $4; exit}')
+[ -z "$mon" ] && mon=$(xrandr --listmonitors | awk 'NR>1 {print $4; exit}')
+geom=$(xrandr --listmonitors | awk -v m="$mon" '$4==m {print $3; exit}')
+old_mode=""
+old_pos=""
+if [ -n "$geom" ]; then
+    g=$(echo "$geom" | sed -E 's#/[0-9]+##g')   # 1920x1080+0+0
+    old_mode=${g%%+*}
+    old_pos=${g#*+}
+fi
+
+res_w=1280
+res_h=720
+mode_switched=0
+if [ -n "$mon" ] && [ -n "$old_mode" ]; then
+    has720=$(xrandr --query | awk -v m="$mon" '
+        $1==m {inb=1; next}
+        inb && /^[^[:space:]]/ {inb=0}
+        inb && $1=="1280x720" {f=1}
+        END {print f?1:0}')
+    if [ "$has720" = "1" ] && \
+       xrandr --output "$mon" --mode 1280x720 --pos "$(echo "$old_pos" | tr '+' 'x')" 2>/dev/null; then
+        mode_switched=1
+    else
+        # No 720p mode available: run at native size so input stays correct.
+        res_w=${old_mode%x*}
+        res_h=${old_mode#*x}
+    fi
+fi
+
+# Move the game window to the secondary monitor once it exists.
+place_window() {
+    i=0
+    win=""
+    while [ "$i" -lt 90 ]; do
+        for w in $(wmctrl -l 2>/dev/null | awk '/Hollow Knight Silksong$/ {print $1}'); do
+            case "$(xprop -id "$w" WM_CLASS 2>/dev/null)" in
+                *'"Hollow Knight Silksong"'*) win="$w"; break 2 ;;
+            esac
+        done
+        sleep 1
+        i=$((i+1))
+    done
+    [ -z "$win" ] && return 0
+
+    # Give Unity time to finish creating/resizing its window.
+    sleep 8
+
+    # Geometry of the non-primary monitor: W H X Y
+    set -- $(xrandr --listmonitors | awk '$2 ~ /^\+[^*]/ {print $3; exit}' \
+             | sed -E 's|^([0-9]+)/[0-9]+x([0-9]+)/[0-9]+\+([0-9]+)\+([0-9]+)$|\1 \2 \3 \4|')
+    [ $# -eq 4 ] || return 0
+    mw=$1; mh=$2; mx=$3; my=$4
+
+    n=0
+    while [ "$n" -lt 5 ]; do
+        wmctrl -i -r "$win" -b remove,fullscreen
+        wmctrl -i -r "$win" -b remove,maximized_vert,maximized_horz
+        sleep 1
+        wmctrl -i -r "$win" -e 0,"$mx","$my","$mw","$mh"
+        sleep 1
+        wmctrl -i -r "$win" -b add,fullscreen
+        sleep 2
+        curx=$(wmctrl -lG | awk -v w="$win" '$1==w {print $3}')
+        [ "$curx" = "$mx" ] && break
+        n=$((n+1))
+    done
+}
+place_window >/dev/null 2>&1 &
+
+gamemoderun ./run_bepinex.sh "./Hollow Knight Silksong" \
+    -screen-width "$res_w" -screen-height "$res_h" -screen-fullscreen 1 "$@" &
+gpid=$!
+
+cleanup() {
+    # Release gamemode even if the game was closed the hard way.
+    gdbus call --session --dest com.feralinteractive.GameMode \
+        --object-path /com/feralinteractive/GameMode \
+        --method com.feralinteractive.GameMode.UnregisterGame "$gpid" >/dev/null 2>&1
+    # Put the monitor back to its original resolution.
+    if [ "$mode_switched" = "1" ]; then
+        xrandr --output "$mon" --mode "$old_mode" \
+               --pos "$(echo "$old_pos" | tr '+' 'x')" 2>/dev/null
+    fi
+}
+trap cleanup EXIT INT TERM HUP
+
+wait "$gpid"

@@ -1,0 +1,14 @@
+[Unit]
+Description=Xfce panel statistics and layout updater
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/.local/share/xfce-panel-popups-cpp
+ExecStart=%h/.local/share/xfce-panel-popups-cpp/bin/xfce-panel-islands
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target

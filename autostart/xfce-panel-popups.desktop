@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Xfce panel popups
+Comment=Warm up the panel popups at sign-in
+Exec=/usr/bin/gdbus call --session --dest org.xfce.PanelPopups --object-path /org/xfce/PanelPopups --method org.gtk.Actions.List
+OnlyShowIn=XFCE;
+Terminal=false
+StartupNotify=false

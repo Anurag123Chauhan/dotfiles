@@ -1,0 +1,126 @@
+#spotlight {
+    background-color: transparent;
+    color: #f0f1f6;
+    font-family: Sans;
+}
+
+#spotlight.opaque {
+    background-color: #24262d;
+}
+
+#spotlight-shell {
+    margin: 14px 18px;
+}
+
+#spotlight-header,
+#spotlight-panel {
+    /* Match the desktop's panel surfaces. */
+    border-radius: 14px;
+}
+
+#spotlight-header,
+.spotlight-island,
+#spotlight-panel {
+    border: 1px solid #545660;
+    box-shadow: 0 3px 9px rgba(0, 0, 0, 0.35);
+}
+
+#spotlight-header {
+    padding: 3px 14px;
+    background-color: rgba(35, 37, 45, 0.97);
+}
+
+#spotlight-header entry,
+#spotlight-header entry:focus {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    color: #f0f1f6;
+    caret-color: #f0f1f6;
+    font-size: 21px;
+    padding: 0;
+}
+
+#spotlight-search-icon {
+    color: #a9adbb;
+}
+
+#spotlight-search-hint {
+    color: #a9adbb;
+    font-size: 21px;
+    padding-left: 3px;
+}
+
+#spotlight-header button,
+#spotlight-panel button {
+    background: rgba(255, 255, 255, 0.08);
+    border: none;
+    border-radius: 8px;
+    box-shadow: none;
+    color: #e1e3eb;
+    padding: 3px 10px;
+    font-size: 12px;
+}
+
+#spotlight-header button:hover,
+#spotlight-panel button:hover {
+    background: rgba(255, 255, 255, 0.17);
+}
+
+.spotlight-island {
+    min-width: 36px;
+    min-height: 36px;
+    padding: 0;
+    /* Match the controls inside the desktop panels. */
+    border-radius: 8px;
+    background: rgba(35, 37, 45, 0.97);
+    color: #becdd8;
+}
+
+.spotlight-island:hover {
+    background: #363945;
+}
+
+#spotlight-panel {
+    background-color: rgba(35, 37, 45, 0.97);
+}
+
+#spotlight-results {
+    background: transparent;
+    padding: 4px 7px;
+}
+
+#spotlight-results row {
+    border-radius: 8px;
+    padding: 4px 9px;
+    color: #f0f1f6;
+}
+
+#spotlight-results row:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+#spotlight-results row:selected {
+    background: #2266cc;
+    color: white;
+}
+
+#spotlight-results .result-title {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+#spotlight-results .result-detail {
+    color: #aeb3c3;
+    font-size: 11px;
+}
+
+#spotlight-results row:selected .result-detail {
+    color: #e1ecff;
+}
+
+#spotlight-footer {
+    color: #aeb3c3;
+    font-size: 11px;
+    padding: 5px 14px 7px;
+}

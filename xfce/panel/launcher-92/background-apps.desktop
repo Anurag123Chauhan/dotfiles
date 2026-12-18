@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Background apps
+Comment=Show background apps
+Exec=/usr/bin/gapplication action org.xfce.PanelPopups apps
+Icon=view-grid-symbolic
+Terminal=false
+StartupNotify=false

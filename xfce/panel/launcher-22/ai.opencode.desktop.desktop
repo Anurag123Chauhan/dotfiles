@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=OpenCode
+Exec=/opt/OpenCode/ai.opencode %U
+Terminal=false
+Type=Application
+Icon=ai.opencode
+StartupWMClass=ai.opencode.desktop
+MimeType=x-scheme-handler/opencode;
+Categories=Development;

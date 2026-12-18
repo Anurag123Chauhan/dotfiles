@@ -1,0 +1,4 @@
+#!/bin/sh
+
+exec /usr/bin/xss-lock --session "${XDG_SESSION_ID:?Missing Xfce session ID}" \
+    --transfer-sleep-lock -- "$(dirname "$0")/locker"

@@ -1,0 +1,133 @@
+diff --git a/helpers/auth_x11.c b/helpers/auth_x11.c
+index 58a1913..42db57e 100644
+--- a/helpers/auth_x11.c
++++ b/helpers/auth_x11.c
+@@ -826,7 +826,10 @@ void BuildTitle(char *output, size_t output_size, const char *input) {
+  * \param str The message itself.
+  * \param is_warning Whether to use the warning style to display the message.
+  */
++static int field_layout_valid;
++
+ void DisplayMessage(const char *title, const char *str, int is_warning) {
++  field_layout_valid = 0;
+   char full_title[256];
+   BuildTitle(full_title, sizeof(full_title), title);
+ 
+@@ -1039,6 +1042,85 @@ void ShowFromArray(const char **array, size_t displaymarker, char *displaybuf,
+  *   (password entry).
+  * \return 1 if successful, anything else otherwise.
+  */
++#include <cairo-xlib.h>
++#include <gdk/gdk.h>
++#include <strings.h>
++
++static void DrawPasswordField(size_t masked_length, const char *label) {
++  enum { width = 200, height = 42 };
++  static cairo_surface_t *fields[MAX_WINDOWS];
++  static int previous_w[MAX_WINDOWS], previous_h[MAX_WINDOWS];
++  static GdkPixbuf *wallpaper;
++  static int loaded;
++  if (!loaded) {
++    const char *path = getenv("QUICKLOCK_WALLPAPER");
++    wallpaper = path ? gdk_pixbuf_new_from_file(path, NULL) : NULL;
++    loaded = 1;
++  }
++  static Monitor monitors[MAX_WINDOWS];
++  static size_t count;
++  if (!field_layout_valid || per_monitor_windows_dirty || single_auth_window) {
++    count = GetMonitors(display, parent_window, monitors, MAX_WINDOWS);
++    UpdatePerMonitorWindows(per_monitor_windows_dirty, width, height, 0, 0);
++    per_monitor_windows_dirty = 0;
++    field_layout_valid = 1;
++  }
++  for (size_t i = 0; i < num_windows && i < count; ++i) {
++    int w = monitors[i].width, h = monitors[i].height;
++    if (!fields[i] || previous_w[i] != w || previous_h[i] != h) {
++      if (fields[i]) cairo_surface_destroy(fields[i]);
++      fields[i] = cairo_image_surface_create(CAIRO_FORMAT_RGB24, width, height);
++      cairo_t *bg = cairo_create(fields[i]);
++      cairo_set_source_rgb(bg, 0.04, 0.05, 0.06);
++      cairo_paint(bg);
++      if (wallpaper) {
++        int iw = gdk_pixbuf_get_width(wallpaper), ih = gdk_pixbuf_get_height(wallpaper);
++        double cover = MAX((double)w / iw, (double)h / ih);
++        cairo_save(bg);
++        cairo_translate(bg, (w - iw * cover) / 2 - (w - width) / 2,
++                        (h - ih * cover) / 2 - (h - height) / 2);
++        cairo_scale(bg, cover, cover);
++        gdk_cairo_set_source_pixbuf(bg, wallpaper, 0, 0);
++        cairo_paint_with_alpha(bg, 0.43);
++        cairo_restore(bg);
++      }
++      cairo_arc(bg, width - 6, 6, 6, -G_PI_2, 0);
++      cairo_arc(bg, width - 6, height - 6, 6, 0, G_PI_2);
++      cairo_arc(bg, 6, height - 6, 6, G_PI_2, G_PI);
++      cairo_arc(bg, 6, 6, 6, G_PI, G_PI * 1.5);
++      cairo_close_path(bg);
++      cairo_set_source_rgba(bg, 1, 1, 1, 0.12);
++      cairo_fill(bg);
++      cairo_destroy(bg);
++      previous_w[i] = w;
++      previous_h[i] = h;
++    }
++    cairo_surface_t *surface = cairo_xlib_surface_create(display, windows[i],
++        DefaultVisual(display, DefaultScreen(display)), width, height);
++    cairo_t *cr = cairo_create(surface);
++    cairo_push_group(cr);
++    cairo_set_source_surface(cr, fields[i], 0, 0);
++    cairo_paint(cr);
++    cairo_set_source_rgba(cr, 1, 1, 1, masked_length ? 0.9 : 0.65);
++    if (masked_length) {
++      for (size_t j = 0; j < MIN(masked_length, 24); ++j) {
++        cairo_new_sub_path(cr);
++        cairo_arc(cr, 15 + 7 * j, height / 2, 2, 0, 2 * G_PI);
++      }
++      cairo_fill(cr);
++    } else {
++      cairo_set_font_size(cr, 14);
++      cairo_move_to(cr, 12, 26);
++      cairo_show_text(cr, label);
++    }
++    cairo_pop_group_to_source(cr);
++    cairo_paint(cr);
++    cairo_destroy(cr);
++    cairo_surface_destroy(surface);
++  }
++  XFlush(display);
++}
++
+ int Prompt(const char *msg, char **response, int echo) {
+   // Ask something. Return strdup'd string.
+   struct {
+@@ -1208,7 +1290,12 @@ int Prompt(const char *msg, char **response, int echo) {
+         }
+       }
+     }
+-    DisplayMessage(msg, priv.displaybuf, 0);
++    if (!echo && password_prompt == PASSWORD_PROMPT_ASTERISKS &&
++        strncasecmp(msg, "Password:", 9) == 0 && msg[9 + strspn(msg + 9, " \t")] == '\0') {
++      DrawPasswordField(priv.displaylen, "Enter password");
++    } else {
++      DisplayMessage(msg, priv.displaybuf, 0);
++    }
+ 
+     if (!played_sound) {
+       PlaySound(SOUND_PROMPT);
+@@ -1473,7 +1560,7 @@ int Authenticate() {
+         }
+         explicit_bzero(message, strlen(message));
+         free(message);
+-        DisplayMessage("Processing...", "", 0);
++        DrawPasswordField(0, "Checking…");
+         break;
+       case PTYPE_PROMPT_LIKE_PASSWORD:
+         if (Prompt(message, &response, 0)) {
+@@ -1485,7 +1572,7 @@ int Authenticate() {
+         }
+         explicit_bzero(message, strlen(message));
+         free(message);
+-        DisplayMessage("Processing...", "", 0);
++        DrawPasswordField(0, "Checking…");
+         break;
+       case 0:
+         goto done;

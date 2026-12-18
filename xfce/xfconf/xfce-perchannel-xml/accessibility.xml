@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<channel name="accessibility" version="1.0">
+  <property name="MouseKeys" type="empty">
+    <property name="TimeToMax" type="int" value="3000"/>
+  </property>
+</channel>

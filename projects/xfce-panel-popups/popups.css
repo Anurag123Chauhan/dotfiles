@@ -1,0 +1,215 @@
+/* Shared palette for every popup. */
+@define-color popup_base #191b20;
+/* Shell opacity: 1.0 is solid. Lower this value to let the desktop show through. */
+@define-color popup_surface alpha(@popup_base, 1.0);
+@define-color popup_text #e0e3e6;
+@define-color popup_muted #adb3bb;
+@define-color popup_disabled #7f849c;
+@define-color popup_accent #becdd8;
+@define-color popup_error #f38ba8;
+@define-color popup_secondary #9faeb6;
+@define-color popup_battery #a6e3a1;
+@define-color popup_switch_off #45475a;
+
+/* Tints for cards/buttons, hover/selection, disabled buttons, and meters. */
+@define-color popup_control alpha(@popup_text, 0.09);
+@define-color popup_highlight alpha(@popup_accent, 0.19);
+@define-color popup_disabled_control alpha(@popup_text, 0.04);
+@define-color popup_danger_control alpha(@popup_error, 0.17);
+@define-color popup_track alpha(@popup_text, 0.14);
+
+#panel-popup {
+    background: transparent;
+    color: @popup_text;
+    font-family: Sans;
+    font-size: 13px;
+}
+
+/* Shared window shape and padding. The outer window stays transparent so
+   the rounded corners and shell opacity are painted once, by this box. */
+#popup-content {
+    background: @popup_surface;
+    border: 1px solid #383c43;
+    border-radius: 12px;
+    box-shadow: none;
+    padding: 13px;
+}
+
+/* Let the shared surface show through the list and calendar containers. */
+scrolledwindow,
+viewport,
+calendar header,
+calendar grid {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+.heading {
+    font-size: 16px;
+    font-weight: bold;
+    color: @popup_accent;
+}
+
+.battery-percent {
+    font-size: 28px;
+    font-weight: bold;
+    color: @popup_text;
+}
+
+.battery-status {
+    color: @popup_muted;
+    font-weight: bold;
+}
+
+.battery-status.charging,
+.battery-status.full {
+    color: @popup_battery;
+}
+
+.battery-status.low {
+    color: @popup_error;
+}
+
+.muted {
+    color: @popup_muted;
+}
+
+#media-lyrics, #media-lyrics text {
+    background: transparent;
+    color: @popup_text;
+}
+
+#app-menu-actions button, button.app-menu-back {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    border-radius: 6px;
+    padding: 3px 9px;
+    min-height: 23px;
+    color: @popup_text;
+}
+#app-menu-actions button:hover, #app-menu-actions button:focus,
+button.app-menu-back:hover, button.app-menu-back:focus {
+    background: @popup_highlight;
+}
+#app-menu-actions button:disabled { color: @popup_muted; }
+#app-menu-actions separator {
+    background: @popup_track;
+    min-height: 1px;
+    margin: 4px 8px;
+}
+
+.error {
+    color: @popup_error;
+}
+
+.card,
+button.choice,
+button.footer,
+button.toggle,
+entry.search {
+    background: @popup_control;
+    border: 0;
+    border-radius: 9px;
+    box-shadow: none;
+    color: @popup_text;
+    text-shadow: none;
+}
+
+.card,
+button.choice {
+    padding: 8px 10px;
+}
+
+button.choice.selected,
+button.choice:hover,
+button.footer:hover,
+button.toggle:checked {
+    background: @popup_highlight;
+}
+
+button.footer:disabled {
+    background: @popup_disabled_control;
+    color: @popup_disabled;
+}
+
+button.power-confirm,
+button.power-confirm:hover {
+    background: @popup_danger_control;
+    color: @popup_error;
+}
+
+calendar {
+    background: @popup_control;
+    border: none;
+    border-radius: 12px;
+    box-shadow: none;
+    color: @popup_text;
+    padding: 3px;
+}
+
+calendar.header {
+    color: @popup_accent;
+    font-weight: bold;
+}
+
+calendar:indeterminate {
+    color: @popup_disabled;
+}
+
+calendar:selected {
+    background: @popup_accent;
+    color: @popup_base;
+    border-radius: 7px;
+}
+
+scale trough,
+progressbar trough {
+    background: @popup_track;
+    border: none;
+}
+
+scale highlight {
+    background: @popup_accent;
+    border: none;
+}
+
+progressbar progress {
+    background: @popup_battery;
+    border: none;
+}
+
+progressbar.low progress {
+    background: @popup_error;
+}
+
+scale.source highlight,
+progressbar.system-meter progress {
+    background: @popup_secondary;
+}
+
+progressbar trough,
+progressbar progress {
+    min-height: 5px;
+    border-radius: 5px;
+}
+
+switch {
+    background: @popup_switch_off;
+    border: 0;
+    border-radius: 10px;
+    box-shadow: none;
+}
+
+switch:checked {
+    background: @popup_accent;
+    color: @popup_base;
+}
+
+switch slider {
+    background: @popup_text;
+    border: 0;
+    border-radius: 9px;
+    box-shadow: none;
+}

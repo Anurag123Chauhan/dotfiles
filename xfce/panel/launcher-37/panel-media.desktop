@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Now playing
+Exec=/usr/bin/gapplication action org.xfce.PanelPopups media
+Icon=audio-x-generic-symbolic
+Terminal=false
+StartupNotify=false

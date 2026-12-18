@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Quicklock-style screen locker
+Comment=Lock the Xfce session with XSecureLock
+Exec=/home/anurag/.config/quicklock/start
+OnlyShowIn=XFCE;
+NoDisplay=true

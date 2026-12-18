@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Session and power
+Exec=/usr/bin/gapplication action org.xfce.PanelPopups session
+Icon=system-shutdown-symbolic
+Terminal=false
+StartupNotify=false

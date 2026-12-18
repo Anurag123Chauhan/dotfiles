@@ -1,0 +1,777 @@
+/* Catppuccin Mocha, adapted to Xfce's edge-snapped panels. */
+@define-color panel_bg alpha(#191b20, 0.90);
+@define-color panel_fg #e0e3e6;
+@define-color panel_accent #becdd8;
+@define-color panel_mint #a6e3a1;
+@define-color panel_blue #89b4fa;
+@define-color panel_sky #89dceb;
+@define-color panel_peach #fab387;
+@define-color panel_rose #f38ba8;
+
+#XfcePanelWindow.background {
+    background: @panel_bg;
+    background-clip: padding-box;
+    border: solid transparent;
+    border-width: 7px 8px;
+    border-radius: 2px;
+    box-shadow: none;
+    color: @panel_fg;
+}
+
+/* X11 plug windows repaint the slices occupied by external applets. */
+#XfcePanelWindowWrapper {
+    background: @panel_bg;
+    background-clip: padding-box;
+    border-top: 7px solid transparent;
+    border-bottom: 6px solid transparent;
+    box-shadow: none;
+    color: @panel_fg;
+}
+
+.xfce4-panel button {
+    /* The theme's background transitions can briefly expose the hover tiles. */
+    transition: none;
+    animation: none;
+    background: transparent;
+    border: none;
+    border-radius: 2px;
+    box-shadow: none;
+    color: @panel_fg;
+    margin: 9px 0;
+    padding: 0;
+    min-width: 0;
+    min-height: 0;
+    text-shadow: none;
+    -gtk-icon-shadow: none;
+}
+
+.xfce4-panel button:hover {
+    background-color: alpha(@panel_fg, 0.13);
+    color: #ffffff;
+}
+
+.xfce4-panel button:checked,
+.xfce4-panel button:active {
+    background-color: alpha(@panel_accent, 0.23);
+    color: #ffffff;
+}
+
+.xfce4-panel label {
+    color: @panel_fg;
+    text-shadow: none;
+}
+
+#whiskermenu-1 button {
+    color: @panel_accent;
+    background-color: alpha(@panel_accent, 0.13);
+    margin-left: 3px;
+    margin-right: 3px;
+}
+
+#whiskermenu-1 button:hover,
+#whiskermenu-1 button:checked {
+    background-color: alpha(@panel_accent, 0.23);
+}
+
+#whiskermenu-window {
+    background: #14161b;
+    border: 1px solid alpha(@panel_fg, 0.14);
+    border-radius: 16px;
+    padding: 8px;
+    color: @panel_fg;
+    font-family: Sans;
+    font-size: 13px;
+}
+
+#whiskermenu-window > frame,
+#whiskermenu-window > frame > border,
+#whiskermenu-window .contents {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+#whiskermenu-window .search-area {
+    margin-bottom: 8px;
+}
+
+#whiskermenu-window .search-area entry {
+    background: #1f2228;
+    border: 1px solid alpha(@panel_fg, 0.16);
+    border-radius: 12px;
+    outline: none;
+    box-shadow: none;
+    color: @panel_fg;
+    caret-color: @panel_accent;
+    font-size: 14px;
+    min-height: 24px;
+    padding: 8px 13px;
+}
+
+#whiskermenu-window .search-area entry:focus {
+    background-color: #24272d;
+    border-color: alpha(@panel_accent, 0.45);
+}
+
+#whiskermenu-window .search-area entry image {
+    color: @panel_accent;
+}
+
+#whiskermenu-window .search-area entry image.left {
+    margin-right: 8px;
+}
+
+#whiskermenu-window .search-area entry selection {
+    background-color: @panel_accent;
+    color: #14161b;
+}
+
+#whiskermenu-window viewport {
+    background: transparent;
+}
+
+#whiskermenu-window .categories {
+    background: #14161b;
+    border: 1px solid alpha(@panel_fg, 0.10);
+    border-radius: 12px;
+    padding: 5px;
+}
+
+#whiskermenu-window .categories separator {
+    background: alpha(@panel_fg, 0.13);
+    margin: 3px 6px;
+    min-height: 1px;
+}
+
+#whiskermenu-window .category-button {
+    transition: none;
+    animation: none;
+    background: transparent;
+    color: #adb3bb;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    box-shadow: none;
+    min-height: 16px;
+    padding: 4px 8px;
+}
+
+#whiskermenu-window .category-button image {
+    margin-right: 4px;
+}
+
+#whiskermenu-window .category-button:hover {
+    background: transparent;
+    color: @panel_fg;
+}
+
+#whiskermenu-window .category-button:checked {
+    background: alpha(@panel_accent, 0.14);
+    border-color: alpha(@panel_accent, 0.20);
+    color: @panel_accent;
+}
+
+#whiskermenu-window .launchers-pane {
+    background: #1c1f24;
+    border: 1px solid alpha(@panel_fg, 0.10);
+    border-radius: 12px;
+    box-shadow: none;
+    padding: 6px;
+}
+
+#whiskermenu-window .contents grid .launchers-pane {
+    margin-left: 4px;
+}
+
+#whiskermenu-window treeview.launchers {
+    background: transparent;
+    color: @panel_fg;
+    -GtkTreeView-horizontal-separator: 12;
+    -GtkTreeView-vertical-separator: 8;
+}
+
+#whiskermenu-window treeview.launchers:selected {
+    background: alpha(@panel_accent, 0.20);
+    color: #eef1f3;
+}
+
+#whiskermenu-window .title-area {
+    background: #14161b;
+    border: 1px solid alpha(@panel_fg, 0.10);
+    border-radius: 12px;
+    margin-top: 4px;
+    padding: 5px 9px;
+}
+
+#whiskermenu-window .profile-username {
+    color: #adb3bb;
+    font-weight: 600;
+}
+
+#whiskermenu-window .commands-area button {
+    transition: none;
+    animation: none;
+    background: transparent;
+    border: none;
+    border-radius: 7px;
+    box-shadow: none;
+    margin-left: 2px;
+    padding: 5px;
+}
+
+#whiskermenu-window .commands-area button:hover {
+    background: transparent;
+}
+
+#clock-13 label {
+    padding: 0 8px 0 4px;
+}
+
+#pager-21 button {
+    margin: 10px 2px;
+    min-width: 25px;
+    padding: 0;
+}
+
+#pager-21 button:hover {
+    background-color: alpha(@panel_accent, 0.16);
+}
+
+#pager-21 button:checked {
+    background-color: @panel_accent;
+}
+
+#pager-21 button label {
+    color: #adb3bb;
+    font: 600 12px monospace;
+}
+
+#pager-21 button:checked label {
+    color: #191b20;
+}
+
+#launcher-32 button,
+#launcher-33 button,
+#launcher-34 button,
+#launcher-35 button,
+#launcher-36 button,
+#launcher-37 button,
+#launcher-38 button {
+    margin-left: 3px;
+    margin-right: 3px;
+}
+
+#launcher-32 button {
+    color: @panel_mint;
+}
+
+#launcher-34 button {
+    color: @panel_sky;
+}
+
+#launcher-35 button {
+    color: @panel_blue;
+}
+
+#launcher-36 button {
+    margin-left: 0;
+    margin-right: 0;
+}
+
+#launcher-36 label {
+    color: @panel_fg;
+    font: 500 11px "FiraCode Nerd Font", monospace;
+    padding: 0 4px;
+}
+
+#launcher-37 button {
+    color: @panel_accent;
+    background-color: alpha(@panel_accent, 0.12);
+}
+
+#launcher-38 button {
+    color: @panel_rose;
+    background-color: alpha(@panel_rose, 0.12);
+}
+
+#launcher-37 button:hover,
+#launcher-38 button:hover {
+    background-color: alpha(@panel_fg, 0.19);
+}
+
+/* Use the app artwork itself as the dock's color. */
+#launcher-3 button,
+#launcher-4 button,
+#launcher-5 button,
+#launcher-22 button,
+#tasklist-6 button {
+    margin: 9px 2px;
+    border-radius: 8px;
+}
+
+#launcher-3 button:hover,
+#launcher-4 button:hover,
+#launcher-5 button:hover,
+#launcher-22 button:hover,
+#tasklist-6 button:hover {
+    background-color: alpha(@panel_fg, 0.10);
+}
+
+#tasklist-6 button {
+    padding: 0 7px;
+}
+
+#tasklist-6 button:checked {
+    background-color: alpha(@panel_accent, 0.15);
+}
+
+#tasklist-6 button:checked:hover {
+    background-color: alpha(@panel_accent, 0.22);
+}
+
+/* GTK 3 has no continuous-corner primitive, so each surface is painted with
+   four fixed-size superellipse corners plus three stretched straight fills.
+   Assets are pre-coloured because -gtk-recolor makes Xfce 4.18's panel
+   redraw continuously. */
+
+#XfcePanelWindow.background {
+    background-color: transparent;
+    border-color: transparent;
+    border-radius: 0;
+    background-clip: padding-box;
+    background-origin: padding-box;
+    background-repeat: no-repeat;
+    background-position: left top, right top, left bottom, right bottom,
+                         center center, left center, right center;
+    background-size: 8px 8px, 8px 8px, 8px 8px, 8px 8px, 100% 100%, 8px 100%, 8px 100%;
+    background-image:
+        url("/home/anurag/.config/gtk-3.0/curves/corner-panel-tl.svg"),
+        url("/home/anurag/.config/gtk-3.0/curves/corner-panel-tr.svg"),
+        url("/home/anurag/.config/gtk-3.0/curves/corner-panel-bl.svg"),
+        url("/home/anurag/.config/gtk-3.0/curves/corner-panel-br.svg"),
+        linear-gradient(to right, transparent 8px, rgba(30,30,46,0.9) 8px, rgba(30,30,46,0.9) calc(100% - 8px), transparent calc(100% - 8px)),
+        linear-gradient(to bottom, transparent 8px, rgba(30,30,46,0.9) 8px, rgba(30,30,46,0.9) calc(100% - 8px), transparent calc(100% - 8px)),
+        linear-gradient(to bottom, transparent 8px, rgba(30,30,46,0.9) 8px, rgba(30,30,46,0.9) calc(100% - 8px), transparent calc(100% - 8px));
+}
+
+#whiskermenu-window .launchers-pane {
+    background-color: transparent;
+    border-color: transparent;
+    border-radius: 0;
+    background-clip: padding-box;
+    background-origin: padding-box;
+    background-repeat: no-repeat;
+    background-position: left top, right top, left bottom, right bottom,
+                         center center, left center, right center;
+    background-size: 16px 16px, 16px 16px, 16px 16px, 16px 16px, 100% 100%, 16px 100%, 16px 100%;
+    background-image:
+        url("/home/anurag/.config/gtk-3.0/curves/corner-menu-tl.svg"),
+        url("/home/anurag/.config/gtk-3.0/curves/corner-menu-tr.svg"),
+        url("/home/anurag/.config/gtk-3.0/curves/corner-menu-bl.svg"),
+        url("/home/anurag/.config/gtk-3.0/curves/corner-menu-br.svg"),
+        linear-gradient(to right, transparent 16px, rgba(34,34,52,1) 16px, rgba(34,34,52,1) calc(100% - 16px), transparent calc(100% - 16px)),
+        linear-gradient(to bottom, transparent 16px, rgba(34,34,52,1) 16px, rgba(34,34,52,1) calc(100% - 16px), transparent calc(100% - 16px)),
+        linear-gradient(to bottom, transparent 16px, rgba(34,34,52,1) 16px, rgba(34,34,52,1) calc(100% - 16px), transparent calc(100% - 16px));
+}
+
+#whiskermenu-window .categories,
+#whiskermenu-window .title-area {
+    background-color: transparent;
+    border-color: transparent;
+    border-radius: 0;
+    background-clip: padding-box;
+    background-origin: padding-box;
+    background-repeat: no-repeat;
+    background-position: left top, right top, left bottom, right bottom,
+                         center center, left center, right center;
+    background-size: 16px 16px, 16px 16px, 16px 16px, 16px 16px, 100% 100%, 16px 100%, 16px 100%;
+    background-image:
+        url("/home/anurag/.config/gtk-3.0/curves/corner-deep-tl.svg"),
+        url("/home/anurag/.config/gtk-3.0/curves/corner-deep-tr.svg"),
+        url("/home/anurag/.config/gtk-3.0/curves/corner-deep-bl.svg"),
+        url("/home/anurag/.config/gtk-3.0/curves/corner-deep-br.svg"),
+        linear-gradient(to right, transparent 16px, rgba(24,24,37,1) 16px, rgba(24,24,37,1) calc(100% - 16px), transparent calc(100% - 16px)),
+        linear-gradient(to bottom, transparent 16px, rgba(24,24,37,1) 16px, rgba(24,24,37,1) calc(100% - 16px), transparent calc(100% - 16px)),
+        linear-gradient(to bottom, transparent 16px, rgba(24,24,37,1) 16px, rgba(24,24,37,1) calc(100% - 16px), transparent calc(100% - 16px));
+}
+
+#whiskermenu-window .category-button:checked {
+    background-color: transparent;
+    border-color: transparent;
+    border-radius: 0;
+    background-clip: padding-box;
+    background-origin: padding-box;
+    background-repeat: no-repeat;
+    background-position: left top, right top, left bottom, right bottom,
+                         center center, left center, right center;
+    background-size: 10px 10px, 10px 10px, 10px 10px, 10px 10px, 100% 100%, 10px 100%, 10px 100%;
+    background-image:
+        url("/home/anurag/.config/gtk-3.0/curves/corner-mauve19-tl.svg"),
+        url("/home/anurag/.config/gtk-3.0/curves/corner-mauve19-tr.svg"),
+        url("/home/anurag/.config/gtk-3.0/curves/corner-mauve19-bl.svg"),
+        url("/home/anurag/.config/gtk-3.0/curves/corner-mauve19-br.svg"),
+        linear-gradient(to right, transparent 10px, rgba(190,205,216,0.19) 10px, rgba(190,205,216,0.19) calc(100% - 10px), transparent calc(100% - 10px)),
+        linear-gradient(to bottom, transparent 10px, rgba(190,205,216,0.19) 10px, rgba(190,205,216,0.19) calc(100% - 10px), transparent calc(100% - 10px)),
+        linear-gradient(to bottom, transparent 10px, rgba(190,205,216,0.19) 10px, rgba(190,205,216,0.19) calc(100% - 10px), transparent calc(100% - 10px));
+}
+
+.xfce4-panel button:hover {
+    background-color: transparent;
+    border-color: transparent;
+    border-radius: 0;
+    background-clip: padding-box;
+    background-origin: padding-box;
+    background-repeat: no-repeat;
+    background-position: left top, right top, left bottom, right bottom,
+                         center center, left center, right center;
+    background-size: 10px 10px, 10px 10px, 10px 10px, 10px 10px, 100% 100%, 10px 100%, 10px 100%;
+    background-image:
+        url("/home/anurag/.config/gtk-3.0/curves/corner-text09-tl.svg"),
+        url("/home/anurag/.config/gtk-3.0/curves/corner-text09-tr.svg"),
+        url("/home/anurag/.config/gtk-3.0/curves/corner-text09-bl.svg"),
+        url("/home/anurag/.config/gtk-3.0/curves/corner-text09-br.svg"),
+        linear-gradient(to right, transparent 10px, rgba(205,214,244,0.09) 10px, rgba(205,214,244,0.09) calc(100% - 10px), transparent calc(100% - 10px)),
+        linear-gradient(to bottom, transparent 10px, rgba(205,214,244,0.09) 10px, rgba(205,214,244,0.09) calc(100% - 10px), transparent calc(100% - 10px)),
+        linear-gradient(to bottom, transparent 10px, rgba(205,214,244,0.09) 10px, rgba(205,214,244,0.09) calc(100% - 10px), transparent calc(100% - 10px));
+}
+
+.xfce4-panel button:active,
+.xfce4-panel button:checked {
+    background-color: transparent;
+    border-color: transparent;
+    border-radius: 0;
+    background-clip: padding-box;
+    background-origin: padding-box;
+    background-repeat: no-repeat;
+    background-position: left top, right top, left bottom, right bottom,
+                         center center, left center, right center;
+    background-size: 10px 10px, 10px 10px, 10px 10px, 10px 10px, 100% 100%, 10px 100%, 10px 100%;
+    background-image:
+        url("/home/anurag/.config/gtk-3.0/curves/corner-mauve19-tl.svg"),
+        url("/home/anurag/.config/gtk-3.0/curves/corner-mauve19-tr.svg"),
+        url("/home/anurag/.config/gtk-3.0/curves/corner-mauve19-bl.svg"),
+        url("/home/anurag/.config/gtk-3.0/curves/corner-mauve19-br.svg"),
+        linear-gradient(to right, transparent 10px, rgba(190,205,216,0.19) 10px, rgba(190,205,216,0.19) calc(100% - 10px), transparent calc(100% - 10px)),
+        linear-gradient(to bottom, transparent 10px, rgba(190,205,216,0.19) 10px, rgba(190,205,216,0.19) calc(100% - 10px), transparent calc(100% - 10px)),
+        linear-gradient(to bottom, transparent 10px, rgba(190,205,216,0.19) 10px, rgba(190,205,216,0.19) calc(100% - 10px), transparent calc(100% - 10px));
+}
+
+#whiskermenu-1 button {
+    background-color: transparent;
+    border-color: transparent;
+    border-radius: 0;
+    background-clip: padding-box;
+    background-origin: padding-box;
+    background-repeat: no-repeat;
+    background-position: left top, right top, left bottom, right bottom,
+                         center center, left center, right center;
+    background-size: 10px 10px, 10px 10px, 10px 10px, 10px 10px, 100% 100%, 10px 100%, 10px 100%;
+    background-image:
+        url("/home/anurag/.config/gtk-3.0/curves/corner-mauve12-tl.svg"),
+        url("/home/anurag/.config/gtk-3.0/curves/corner-mauve12-tr.svg"),
+        url("/home/anurag/.config/gtk-3.0/curves/corner-mauve12-bl.svg"),
+        url("/home/anurag/.config/gtk-3.0/curves/corner-mauve12-br.svg"),
+        linear-gradient(to right, transparent 10px, rgba(190,205,216,0.12) 10px, rgba(190,205,216,0.12) calc(100% - 10px), transparent calc(100% - 10px)),
+        linear-gradient(to bottom, transparent 10px, rgba(190,205,216,0.12) 10px, rgba(190,205,216,0.12) calc(100% - 10px), transparent calc(100% - 10px)),
+        linear-gradient(to bottom, transparent 10px, rgba(190,205,216,0.12) 10px, rgba(190,205,216,0.12) calc(100% - 10px), transparent calc(100% - 10px));
+}
+
+#whiskermenu-1 button:hover,
+#whiskermenu-1 button:checked {
+    background-color: transparent;
+    border-color: transparent;
+    border-radius: 0;
+    background-clip: padding-box;
+    background-origin: padding-box;
+    background-repeat: no-repeat;
+    background-position: left top, right top, left bottom, right bottom,
+                         center center, left center, right center;
+    background-size: 10px 10px, 10px 10px, 10px 10px, 10px 10px, 100% 100%, 10px 100%, 10px 100%;
+    background-image:
+        url("/home/anurag/.config/gtk-3.0/curves/corner-mauve19-tl.svg"),
+        url("/home/anurag/.config/gtk-3.0/curves/corner-mauve19-tr.svg"),
+        url("/home/anurag/.config/gtk-3.0/curves/corner-mauve19-bl.svg"),
+        url("/home/anurag/.config/gtk-3.0/curves/corner-mauve19-br.svg"),
+        linear-gradient(to right, transparent 10px, rgba(190,205,216,0.19) 10px, rgba(190,205,216,0.19) calc(100% - 10px), transparent calc(100% - 10px)),
+        linear-gradient(to bottom, transparent 10px, rgba(190,205,216,0.19) 10px, rgba(190,205,216,0.19) calc(100% - 10px), transparent calc(100% - 10px)),
+        linear-gradient(to bottom, transparent 10px, rgba(190,205,216,0.19) 10px, rgba(190,205,216,0.19) calc(100% - 10px), transparent calc(100% - 10px));
+}
+
+#launcher-37 button {
+    background-color: transparent;
+    border-color: transparent;
+    border-radius: 0;
+    background-clip: padding-box;
+    background-origin: padding-box;
+    background-repeat: no-repeat;
+    background-position: left top, right top, left bottom, right bottom,
+                         center center, left center, right center;
+    background-size: 10px 10px, 10px 10px, 10px 10px, 10px 10px, 100% 100%, 10px 100%, 10px 100%;
+    background-image:
+        url("/home/anurag/.config/gtk-3.0/curves/corner-mauve12-tl.svg"),
+        url("/home/anurag/.config/gtk-3.0/curves/corner-mauve12-tr.svg"),
+        url("/home/anurag/.config/gtk-3.0/curves/corner-mauve12-bl.svg"),
+        url("/home/anurag/.config/gtk-3.0/curves/corner-mauve12-br.svg"),
+        linear-gradient(to right, transparent 10px, rgba(190,205,216,0.12) 10px, rgba(190,205,216,0.12) calc(100% - 10px), transparent calc(100% - 10px)),
+        linear-gradient(to bottom, transparent 10px, rgba(190,205,216,0.12) 10px, rgba(190,205,216,0.12) calc(100% - 10px), transparent calc(100% - 10px)),
+        linear-gradient(to bottom, transparent 10px, rgba(190,205,216,0.12) 10px, rgba(190,205,216,0.12) calc(100% - 10px), transparent calc(100% - 10px));
+}
+
+#launcher-37 button:hover {
+    background-color: transparent;
+    border-color: transparent;
+    border-radius: 0;
+    background-clip: padding-box;
+    background-origin: padding-box;
+    background-repeat: no-repeat;
+    background-position: left top, right top, left bottom, right bottom,
+                         center center, left center, right center;
+    background-size: 10px 10px, 10px 10px, 10px 10px, 10px 10px, 100% 100%, 10px 100%, 10px 100%;
+    background-image:
+        url("/home/anurag/.config/gtk-3.0/curves/corner-mauve19-tl.svg"),
+        url("/home/anurag/.config/gtk-3.0/curves/corner-mauve19-tr.svg"),
+        url("/home/anurag/.config/gtk-3.0/curves/corner-mauve19-bl.svg"),
+        url("/home/anurag/.config/gtk-3.0/curves/corner-mauve19-br.svg"),
+        linear-gradient(to right, transparent 10px, rgba(190,205,216,0.19) 10px, rgba(190,205,216,0.19) calc(100% - 10px), transparent calc(100% - 10px)),
+        linear-gradient(to bottom, transparent 10px, rgba(190,205,216,0.19) 10px, rgba(190,205,216,0.19) calc(100% - 10px), transparent calc(100% - 10px)),
+        linear-gradient(to bottom, transparent 10px, rgba(190,205,216,0.19) 10px, rgba(190,205,216,0.19) calc(100% - 10px), transparent calc(100% - 10px));
+}
+
+#launcher-38 button {
+    background-color: transparent;
+    border-color: transparent;
+    border-radius: 0;
+    background-clip: padding-box;
+    background-origin: padding-box;
+    background-repeat: no-repeat;
+    background-position: left top, right top, left bottom, right bottom,
+                         center center, left center, right center;
+    background-size: 10px 10px, 10px 10px, 10px 10px, 10px 10px, 100% 100%, 10px 100%, 10px 100%;
+    background-image:
+        url("/home/anurag/.config/gtk-3.0/curves/corner-rose12-tl.svg"),
+        url("/home/anurag/.config/gtk-3.0/curves/corner-rose12-tr.svg"),
+        url("/home/anurag/.config/gtk-3.0/curves/corner-rose12-bl.svg"),
+        url("/home/anurag/.config/gtk-3.0/curves/corner-rose12-br.svg"),
+        linear-gradient(to right, transparent 10px, rgba(243,139,168,0.12) 10px, rgba(243,139,168,0.12) calc(100% - 10px), transparent calc(100% - 10px)),
+        linear-gradient(to bottom, transparent 10px, rgba(243,139,168,0.12) 10px, rgba(243,139,168,0.12) calc(100% - 10px), transparent calc(100% - 10px)),
+        linear-gradient(to bottom, transparent 10px, rgba(243,139,168,0.12) 10px, rgba(243,139,168,0.12) calc(100% - 10px), transparent calc(100% - 10px));
+}
+
+#launcher-38 button:hover {
+    background-color: transparent;
+    border-color: transparent;
+    border-radius: 0;
+    background-clip: padding-box;
+    background-origin: padding-box;
+    background-repeat: no-repeat;
+    background-position: left top, right top, left bottom, right bottom,
+                         center center, left center, right center;
+    background-size: 10px 10px, 10px 10px, 10px 10px, 10px 10px, 100% 100%, 10px 100%, 10px 100%;
+    background-image:
+        url("/home/anurag/.config/gtk-3.0/curves/corner-rose17-tl.svg"),
+        url("/home/anurag/.config/gtk-3.0/curves/corner-rose17-tr.svg"),
+        url("/home/anurag/.config/gtk-3.0/curves/corner-rose17-bl.svg"),
+        url("/home/anurag/.config/gtk-3.0/curves/corner-rose17-br.svg"),
+        linear-gradient(to right, transparent 10px, rgba(243,139,168,0.17) 10px, rgba(243,139,168,0.17) calc(100% - 10px), transparent calc(100% - 10px)),
+        linear-gradient(to bottom, transparent 10px, rgba(243,139,168,0.17) 10px, rgba(243,139,168,0.17) calc(100% - 10px), transparent calc(100% - 10px)),
+        linear-gradient(to bottom, transparent 10px, rgba(243,139,168,0.17) 10px, rgba(243,139,168,0.17) calc(100% - 10px), transparent calc(100% - 10px));
+}
+
+#launcher-3 button:hover,
+#launcher-4 button:hover,
+#launcher-5 button:hover,
+#launcher-22 button:hover,
+#tasklist-6 button:hover {
+    background-color: transparent;
+    border-color: transparent;
+    border-radius: 0;
+    background-clip: padding-box;
+    background-origin: padding-box;
+    background-repeat: no-repeat;
+    background-position: left top, right top, left bottom, right bottom,
+                         center center, left center, right center;
+    background-size: 10px 10px, 10px 10px, 10px 10px, 10px 10px, 100% 100%, 10px 100%, 10px 100%;
+    background-image:
+        url("/home/anurag/.config/gtk-3.0/curves/corner-text10-tl.svg"),
+        url("/home/anurag/.config/gtk-3.0/curves/corner-text10-tr.svg"),
+        url("/home/anurag/.config/gtk-3.0/curves/corner-text10-bl.svg"),
+        url("/home/anurag/.config/gtk-3.0/curves/corner-text10-br.svg"),
+        linear-gradient(to right, transparent 10px, rgba(205,214,244,0.1) 10px, rgba(205,214,244,0.1) calc(100% - 10px), transparent calc(100% - 10px)),
+        linear-gradient(to bottom, transparent 10px, rgba(205,214,244,0.1) 10px, rgba(205,214,244,0.1) calc(100% - 10px), transparent calc(100% - 10px)),
+        linear-gradient(to bottom, transparent 10px, rgba(205,214,244,0.1) 10px, rgba(205,214,244,0.1) calc(100% - 10px), transparent calc(100% - 10px));
+}
+
+#tasklist-6 button:checked,
+#tasklist-6 button:checked:hover {
+    background-color: transparent;
+    border-color: transparent;
+    border-radius: 0;
+    background-clip: padding-box;
+    background-origin: padding-box;
+    background-repeat: no-repeat;
+    background-position: left top, right top, left bottom, right bottom,
+                         center center, left center, right center;
+    background-size: 10px 10px, 10px 10px, 10px 10px, 10px 10px, 100% 100%, 10px 100%, 10px 100%;
+    background-image:
+        url("/home/anurag/.config/gtk-3.0/curves/corner-mauve19-tl.svg"),
+        url("/home/anurag/.config/gtk-3.0/curves/corner-mauve19-tr.svg"),
+        url("/home/anurag/.config/gtk-3.0/curves/corner-mauve19-bl.svg"),
+        url("/home/anurag/.config/gtk-3.0/curves/corner-mauve19-br.svg"),
+        linear-gradient(to right, transparent 10px, rgba(190,205,216,0.19) 10px, rgba(190,205,216,0.19) calc(100% - 10px), transparent calc(100% - 10px)),
+        linear-gradient(to bottom, transparent 10px, rgba(190,205,216,0.19) 10px, rgba(190,205,216,0.19) calc(100% - 10px), transparent calc(100% - 10px)),
+        linear-gradient(to bottom, transparent 10px, rgba(190,205,216,0.19) 10px, rgba(190,205,216,0.19) calc(100% - 10px), transparent calc(100% - 10px));
+}
+
+#pager-21 button:hover {
+    background-color: transparent;
+    border-color: transparent;
+    border-radius: 0;
+    background-clip: padding-box;
+    background-origin: padding-box;
+    background-repeat: no-repeat;
+    background-position: left top, right top, left bottom, right bottom,
+                         center center, left center, right center;
+    background-size: 10px 10px, 10px 10px, 10px 10px, 10px 10px, 100% 100%, 10px 100%, 10px 100%;
+    background-image:
+        url("/home/anurag/.config/gtk-3.0/curves/corner-mauve16-tl.svg"),
+        url("/home/anurag/.config/gtk-3.0/curves/corner-mauve16-tr.svg"),
+        url("/home/anurag/.config/gtk-3.0/curves/corner-mauve16-bl.svg"),
+        url("/home/anurag/.config/gtk-3.0/curves/corner-mauve16-br.svg"),
+        linear-gradient(to right, transparent 10px, rgba(190,205,216,0.16) 10px, rgba(190,205,216,0.16) calc(100% - 10px), transparent calc(100% - 10px)),
+        linear-gradient(to bottom, transparent 10px, rgba(190,205,216,0.16) 10px, rgba(190,205,216,0.16) calc(100% - 10px), transparent calc(100% - 10px)),
+        linear-gradient(to bottom, transparent 10px, rgba(190,205,216,0.16) 10px, rgba(190,205,216,0.16) calc(100% - 10px), transparent calc(100% - 10px));
+}
+
+#pager-21 button:checked {
+    background-color: transparent;
+    border-color: transparent;
+    border-radius: 0;
+    background-clip: padding-box;
+    background-origin: padding-box;
+    background-repeat: no-repeat;
+    background-position: left top, right top, left bottom, right bottom,
+                         center center, left center, right center;
+    background-size: 10px 10px, 10px 10px, 10px 10px, 10px 10px, 100% 100%, 10px 100%, 10px 100%;
+    background-image:
+        url("/home/anurag/.config/gtk-3.0/curves/corner-mauve-tl.svg"),
+        url("/home/anurag/.config/gtk-3.0/curves/corner-mauve-tr.svg"),
+        url("/home/anurag/.config/gtk-3.0/curves/corner-mauve-bl.svg"),
+        url("/home/anurag/.config/gtk-3.0/curves/corner-mauve-br.svg"),
+        linear-gradient(to right, transparent 10px, rgba(190,205,216,1) 10px, rgba(190,205,216,1) calc(100% - 10px), transparent calc(100% - 10px)),
+        linear-gradient(to bottom, transparent 10px, rgba(190,205,216,1) 10px, rgba(190,205,216,1) calc(100% - 10px), transparent calc(100% - 10px)),
+        linear-gradient(to bottom, transparent 10px, rgba(190,205,216,1) 10px, rgba(190,205,216,1) calc(100% - 10px), transparent calc(100% - 10px));
+}
+
+/* Compact right-hand status panel. */
+#launcher-32 label,
+#launcher-33 label,
+#launcher-35 label {
+    font: 500 12px "FiraCode Nerd Font", monospace;
+    border-radius: 6px;
+    padding: 3px 6px 3px 4px;
+}
+
+#launcher-35 label {
+    color: #bac8e3;
+    padding-left: 20px;
+    background-color: alpha(@panel_blue, 0.13);
+    background-image: url("/home/anurag/.local/share/xfce-panel-popups/icons/bluetooth.svg");
+    background-size: 14px 14px;
+    background-position: 4px center;
+    background-repeat: no-repeat;
+}
+
+#launcher-33 label {
+    color: #adb3bb;
+}
+
+#launcher-32 label {
+    color: @panel_mint;
+}
+
+#launcher-32 button {
+    margin-left: 0;
+    margin-right: 0;
+}
+
+#launcher-33 button {
+    margin: 8px 3px;
+    min-width: 72px;
+}
+
+/* One neutral surface; only interactive states change contrast. */
+#XfcePanelWindow.background {
+    background: rgba(25, 27, 32, 0.96);
+    background-clip: padding-box;
+    border-radius: 14px;
+}
+#launcher-91 button, #whiskermenu-1 button, #launcher-37 button, #launcher-38 button,
+#launcher-35 label {
+    background: transparent;
+    color: #bfc4cb;
+}
+#pager-21 button:checked {
+    background: #393d44;
+    border-radius: 6px;
+}
+#pager-21 button:checked label, #clock-13 label { color: #e2e4e7; }
+#launcher-36 label, #launcher-32 label { color: #b1babf; }
+#whiskermenu-1 button:hover,
+#launcher-91 button:hover,
+#launcher-38 button:hover {
+    background-color: alpha(@panel_fg, 0.13);
+    background-image: none;
+    border-color: transparent;
+    border-radius: 8px;
+    box-shadow: none;
+    color: #f0f1f2;
+}
+#whiskermenu-1 button:active,
+#launcher-91 button:active,
+#launcher-38 button:active {
+    background-color: alpha(@panel_fg, 0.18);
+    background-image: none;
+    border-color: transparent;
+    border-radius: 8px;
+    box-shadow: none;
+    color: #ffffff;
+}
+#launcher-35 label {
+    background-image: url("/home/anurag/.local/share/xfce-panel-popups/icons/bluetooth.svg");
+    background-size: 14px;
+    background-position: 4px center;
+    background-repeat: no-repeat;
+}
+#whiskermenu-window {
+    background: #191b20;
+    color: #d8dadd;
+    border-color: #363940;
+}
+#whiskermenu-window .categories, #whiskermenu-window .title-area {
+    background: transparent;
+}
+#whiskermenu-window .launchers-pane {
+    background: #202328;
+    border-radius: 10px;
+}
+#whiskermenu-window .search-area entry,
+#whiskermenu-window .search-area entry:focus {
+    background: #24272d;
+    color: #eceef0;
+    caret-color: #d0d8df;
+    border-color: #555c65;
+}
+#whiskermenu-window .search-area entry image { color: #b9c2cc; }
+#whiskermenu-window .category-button:checked, #whiskermenu-window treeview.launchers:selected {
+    background: #343940;
+    color: #f0f1f2;
+    border-radius: 6px;
+}
+
+/* Whisker renders its application results as GTK tree rows, not panel buttons.
+   Remove GTK's row hover tile while keeping the keyboard selection visible. */
+#whiskermenu-window treeview.launchers row:hover,
+#whiskermenu-window treeview.launchers:hover {
+    background-color: transparent;
+    background-image: none;
+    box-shadow: none;
+}

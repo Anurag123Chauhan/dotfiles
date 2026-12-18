@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Plank Dock
+Exec=/home/anurag/.local/bin/plank-dock
+OnlyShowIn=XFCE;
+Terminal=false
+Hidden=true

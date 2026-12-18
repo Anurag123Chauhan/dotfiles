@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=󰁹 100%
+Comment=Open the Battery panel popup
+Exec=/usr/bin/gapplication action org.xfce.PanelPopups battery
+Icon=battery-level-100-symbolic
+Terminal=false
+StartupNotify=false

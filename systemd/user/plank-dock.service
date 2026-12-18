@@ -1,0 +1,13 @@
+[Unit]
+Description=Plank desktop dock
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/plank-dock
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target

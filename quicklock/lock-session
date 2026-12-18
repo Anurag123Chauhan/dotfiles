@@ -1,0 +1,8 @@
+#!/bin/sh
+
+# Let xss-lock manage both manual locking and the suspend delay.
+if pgrep -u "$(id -u)" -x xss-lock >/dev/null && /usr/bin/xset s activate; then
+    exit 0
+fi
+
+exec /usr/bin/dm-tool lock

@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Spotlight
+Comment=Application and file search with session clipboard history
+Exec=/usr/bin/gdbus call --session --dest io.local.Spotlight --object-path /io/local/Spotlight --method org.freedesktop.DBus.Peer.Ping
+OnlyShowIn=XFCE;
+Terminal=false
