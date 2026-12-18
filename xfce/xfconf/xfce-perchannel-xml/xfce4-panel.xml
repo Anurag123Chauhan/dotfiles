@@ -81,7 +81,7 @@
       </property>
     </property>
     <property name="panel-5" type="empty">
-      <property name="position" type="string" value="p=11;x=1702;y=0"/>
+      <property name="position" type="string" value="p=11;x=1749;y=0"/>
       <property name="length" type="double" value="1"/>
       <property name="size" type="uint" value="44"/>
       <property name="icon-size" type="uint" value="17"/>
@@ -99,8 +99,8 @@
       <property name="mode" type="uint" value="0"/>
     </property>
     <property name="panel-8" type="empty">
-      <property name="position" type="string" value="p=11;x=318;y=0"/>
-      <property name="length" type="double" value="20.572916666666668"/>
+      <property name="position" type="string" value="p=11;x=325;y=0"/>
+      <property name="length" type="double" value="21.302083333333332"/>
       <property name="length-adjust" type="bool" value="false"/>
       <property name="size" type="uint" value="44"/>
       <property name="icon-size" type="uint" value="17"/>
@@ -421,7 +421,7 @@
         <value type="string" value="panel-bluetooth.desktop"/>
       </property>
       <property name="disable-tooltips" type="bool" value="true"/>
-      <property name="show-label" type="bool" value="true"/>
+      <property name="show-label" type="bool" value="false"/>
     </property>
     <property name="plugin-36" type="string" value="launcher">
       <property name="items" type="array">

@@ -1,6 +1,6 @@
 [Desktop Entry]
 Type=Application
-Name=󰕾 40%
+Name=󰕾 100%
 Comment=Open the Audio panel popup
 Exec=/usr/bin/gapplication action org.xfce.PanelPopups audio
 Icon=audio-volume-high-symbolic

@@ -1,6 +1,6 @@
 [Desktop Entry]
 Type=Application
-Name=WH-1000XM5 100%
+Name=Bluetooth
 Comment=Open the Bluetooth panel popup
 Exec=/usr/bin/gapplication action org.xfce.PanelPopups bluetooth
 Icon=/home/anurag/.local/share/xfce-panel-popups/icons/bluetooth.svg
